@@ -1,0 +1,7 @@
+.git
+**/bin
+**/obj
+**/node_modules
+**/TestResults
+iamalive.api/src/Iamalive.Api/wwwroot
+iamalive.api/src/Iamalive.Api/data

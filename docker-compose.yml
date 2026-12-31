@@ -1,0 +1,17 @@
+services:
+  iamalive:
+    build: .
+    image: iamalive:local
+    restart: unless-stopped
+    ports:
+      - "${IAMALIVE_PORT:-8080}:8080"
+    volumes:
+      - iamalive-data:/data
+    environment:
+      TZ: UTC
+      PUID: "${PUID:-1000}"
+      PGID: "${PGID:-1000}"
+    stop_grace_period: 30s
+
+volumes:
+  iamalive-data:
