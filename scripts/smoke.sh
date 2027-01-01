@@ -44,7 +44,7 @@ pass
 
 step "Health answers ok with the version in VERSION"
 health=$(curl -s "$base/health")
-[[ $health == *'"status":"ok"'* && $health == *"\"version\":\"$(cat "$repo/VERSION")\""* ]] || fail "$health"
+[[ $health == *'"status":"ok"'* && $health == *'"database":"ok"'* && $health == *"\"version\":\"$(cat "$repo/VERSION")\""* ]] || fail "$health"
 pass
 
 step "The server runs as the chosen user, not as root"
@@ -55,4 +55,9 @@ pass
 step "It answers again after a restart"
 "${compose[@]}" restart >/dev/null 2>&1
 wait_until_healthy
+pass
+
+step "A data folder it cannot write to is refused in plain words"
+refusal=$(docker run --rm --read-only --tmpfs /data:ro --user "$PUID:$PGID" iamalive:local 2>&1) && fail "it started anyway"
+[[ $refusal == *"cannot be written to"* ]] || fail "$refusal"
 pass

@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="iamalive.api/src/Iamalive.Data/Iamalive.Data.csproj" />
     <Project Path="iamalive.api/src/Iamalive.Api/Iamalive.Api.csproj" />
   </Folder>
   <Folder Name="/tests/">

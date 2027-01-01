@@ -20,8 +20,9 @@ docker compose up -d --build
 |---|---|---|
 | `IAMALIVE_PORT` | `8080` | Port on your machine |
 | `PUID`, `PGID` | `1000` | User and group that own the data |
+| `IAMALIVE_ALLOW_NETWORK_FS` | `false` | Start even if the data is on a network share, where SQLite can corrupt it |
 
-Everything is kept in the `iamalive-data` volume.
+Everything is kept in the `iamalive-data` volume. Before an update changes the database, a copy of it goes to `snapshots` in that volume.
 
 ## Work on it
 

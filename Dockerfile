@@ -2,6 +2,7 @@ FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS api
 ARG TARGETARCH
 WORKDIR /src
 COPY Directory.Build.props global.json VERSION ./
+COPY iamalive.api/src/Iamalive.Data/Iamalive.Data.csproj iamalive.api/src/Iamalive.Data/
 COPY iamalive.api/src/Iamalive.Api/Iamalive.Api.csproj iamalive.api/src/Iamalive.Api/
 RUN case "$TARGETARCH" in \
       amd64) echo linux-musl-x64 > /tmp/rid ;; \

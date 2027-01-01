@@ -11,6 +11,7 @@ services:
       TZ: UTC
       PUID: "${PUID:-1000}"
       PGID: "${PGID:-1000}"
+      IAMALIVE_ALLOW_NETWORK_FS: "${IAMALIVE_ALLOW_NETWORK_FS:-false}"
     stop_grace_period: 30s
 
 volumes:
