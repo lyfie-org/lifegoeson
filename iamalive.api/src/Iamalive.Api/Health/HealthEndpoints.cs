@@ -8,7 +8,7 @@ public static class HealthEndpoints
 {
     public static void MapHealthEndpoints(this IEndpointRouteBuilder app)
     {
-        app.MapGet("/health", Check);
+        app.MapGet("/health", Check).AllowAnonymous();
     }
 
     private static async Task<IResult> Check(SqliteDatabase database, DataDirectory directory, CancellationToken cancellationToken)

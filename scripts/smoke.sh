@@ -17,7 +17,7 @@ cleanup() {
 trap cleanup EXIT
 
 step() {
-    printf '%-58s' "$1"
+    printf '%-64s' "$1"
 }
 
 pass() {
@@ -50,6 +50,11 @@ pass
 step "The server runs as the chosen user, not as root"
 owner=$("${compose[@]}" exec -T iamalive stat -c %u:%g /proc/1)
 [[ $owner == "$PUID:$PGID" ]] || fail "process 1 belongs to $owner"
+pass
+
+step "Everything but health is refused without signing in"
+code=$(curl -s -o /dev/null -w '%{http_code}' "$base/api/v1/pages")
+[[ $code == 401 ]] || fail "an API route answered $code"
 pass
 
 step "It answers again after a restart"
